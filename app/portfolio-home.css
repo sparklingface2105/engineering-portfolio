@@ -1,0 +1,85 @@
+body:has(.portfolio-home) {
+  position: relative;
+  isolation: isolate;
+}
+
+body:has(.portfolio-home) .site-header {
+  border-bottom: 1px solid var(--divider);
+}
+
+.home-wallpaper {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  container-type: size;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wallpaper-scene {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: max(100cqw, 150cqh);
+  aspect-ratio: 3 / 2;
+  background: url("/hourglass-chalkboard.webp") center / cover no-repeat;
+}
+
+.home-wallpaper::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #14141480, #14141452 64%, #14141420);
+  content: "";
+}
+
+.portfolio-home .blog-preview {
+  margin-top: clamp(2rem, 4vw, 5rem);
+}
+
+.portfolio-home .blog-preview p {
+  font-style: italic;
+}
+
+@media (min-width: 1000px) {
+  .portfolio-home .projects {
+    width: 74%;
+  }
+}
+
+@media (max-width: 760px) {
+  .wallpaper-scene {
+    right: -10%;
+  }
+
+  .home-wallpaper::after {
+    background: linear-gradient(90deg, #141414dc, #141414a8);
+  }
+
+  .portfolio-home .hero-copy {
+    padding-block-end: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hourglass-sand {
+    position: absolute;
+    top: 27.1%;
+    left: 70.8%;
+    width: 2px;
+    height: 4%;
+    overflow: hidden;
+    mask-image: linear-gradient(transparent 0%, #000 18%, #000 82%, transparent 100%);
+  }
+
+  .hourglass-sand::before {
+    position: absolute;
+    inset: -8px 0 0;
+    background: repeating-linear-gradient(to bottom, #e5d9bf99 0 2px, transparent 2px 8px);
+    content: "";
+    animation: falling-sand 1.1s linear infinite;
+  }
+}
+
+@keyframes falling-sand {
+  to { transform: translateY(8px); }
+}
